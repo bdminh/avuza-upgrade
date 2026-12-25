@@ -33,9 +33,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/avuza.css') }}">
+    <link rel="stylesheet" href="/css/avuza.css">
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="{{ asset('js/avuza.js') }}"></script>
+    <script defer src="/js/avuza.js"></script>
 </head>
 <body class="bg-[#f5f7f6] text-ink antialiased" x-data="{menu:false}">
     <div class="topbar">
