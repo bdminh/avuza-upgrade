@@ -1,0 +1,6 @@
+.git
+.gitignore
+src/.env
+src/vendor
+src/node_modules
+src/storage/logs/*
