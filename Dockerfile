@@ -31,13 +31,6 @@ RUN docker-php-ext-install \
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-COPY docker/apache/000-default.conf \
-    /etc/apache2/sites-available/000-default.conf
-
-RUN chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
-
-
 # Enable Apache rewrite
 RUN a2enmod rewrite
 
