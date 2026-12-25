@@ -1,0 +1,59 @@
+
+services:
+
+  apache:
+    build: .
+    container_name: php_apache
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - ./src:/var/www/html
+      - ./apache/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - php_network
+
+
+  mysql:
+    image: mysql:8.0
+    container_name: php_mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel123
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - php_network
+
+
+volumes:
+  mysql_data:
+
+networks:
+  php_network:
+    driver: bridge
+
